@@ -1,0 +1,11 @@
+# macOS metadata
+.DS_Store
+
+# Microsoft Office / WPS temporary lock files
+.~*.docx
+~$*.docx
+
+# Python bytecode and cache
+__pycache__/
+*.pyc
+*.pyo

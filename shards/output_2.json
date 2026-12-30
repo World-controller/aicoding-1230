@@ -1,0 +1,152 @@
+[
+  {
+    "题号": "M026-S002",
+    "查询语句": "body=\"NoSuchUpload\"",
+    "confidence": "high",
+    "notes": "HTML body error marker maps directly to body."
+  },
+  {
+    "题号": "M027-S008",
+    "查询语句": "header=\"Content-Security-Policy-Report-Only\"",
+    "confidence": "medium",
+    "notes": "Content-Security-Policy-Report-Only is strictly an HTTP response header; prompt says '响应信息' instead of '响应头', so banner=\"Content-Security-Policy-Report-Only\" is a possible alternative."
+  },
+  {
+    "题号": "M028-S011",
+    "查询语句": "status_code=\"308\" && type=\"subdomain\"",
+    "confidence": "high",
+    "notes": "HTTP status 308 combined with explicit website-class asset filter type=\"subdomain\"."
+  },
+  {
+    "题号": "M029-S010",
+    "查询语句": "banner=\"SSH-2.0-OpenSSH_6.1\"",
+    "confidence": "high",
+    "notes": "SSH protocol response string maps directly to banner."
+  },
+  {
+    "题号": "M030-S003",
+    "查询语句": "header=\"Set-Cookie:PHPSESSID\"",
+    "confidence": "high",
+    "notes": "HTTP response header match preserving exact string without space after colon."
+  },
+  {
+    "题号": "M031-S009",
+    "查询语句": "js_name=\"jquery.min.js\"",
+    "confidence": "high",
+    "notes": "Referenced JS filename maps directly to js_name."
+  },
+  {
+    "题号": "M032-S010",
+    "查询语句": "country=\"NL\" && city=\"Amsterdam\" && port=\"554\" && banner=\"200 OK\"",
+    "confidence": "high",
+    "notes": "Netherlands (NL) + Amsterdam + port 554 + raw service text '200 OK' in banner (not status_code)."
+  },
+  {
+    "题号": "M033-S003",
+    "查询语句": "cert.issuer.org=\"GlobalSign\" && cert.is_expired=false",
+    "confidence": "high",
+    "notes": "Issuer organization GlobalSign (cert.issuer.org) and non-expired certificate (cert.is_expired=false)."
+  },
+  {
+    "题号": "M034-S007",
+    "查询语句": "cert.subject.cn=\"apple.com\" && domain!=\"apple.com\" && is_domain=true",
+    "confidence": "high",
+    "notes": "Subject CN apple.com, root domain not apple.com, and '的域名数据' explicitly requires is_domain=true to exclude IP-only assets."
+  },
+  {
+    "题号": "M035-S010",
+    "查询语句": "cert=\"TrustAsia\"",
+    "confidence": "high",
+    "notes": "Full certificate text match maps directly to cert."
+  },
+  {
+    "题号": "M036-S007",
+    "查询语句": "cert.subject.org=\"Alibaba\"",
+    "confidence": "high",
+    "notes": "Certificate subject organization containing Alibaba maps directly to cert.subject.org."
+  },
+  {
+    "题号": "M037-S008",
+    "查询语句": "domain=\"sohu.com\" && banner!=\"\" && banner!=\"apache\"",
+    "confidence": "high",
+    "notes": "Root domain sohu.com with non-empty banner (banner!=\"\") excluding apache."
+  },
+  {
+    "题号": "M038-S009",
+    "查询语句": "cert.domain=\"adobe.com\"",
+    "confidence": "high",
+    "notes": "Certificate root domain adobe.com maps directly to cert.domain."
+  },
+  {
+    "题号": "M039-S001",
+    "查询语句": "cert.domain=\"qq.com\"",
+    "confidence": "high",
+    "notes": "Official FOFA summary for cert.domain is literally '通过证书持有者的根域名进行查询'."
+  },
+  {
+    "题号": "M040-S011",
+    "查询语句": "cert=\"godaddy\" && domain!=\"godaddy.com\"",
+    "confidence": "high",
+    "notes": "Certificate contains godaddy (cert) while asset root domain is not godaddy.com (domain!=)."
+  },
+  {
+    "题号": "M041-S001",
+    "查询语句": "cert=\"google.com\" && is_honeypot=false && is_fraud=false",
+    "confidence": "medium",
+    "notes": "Says '证书信息里包含 google.com这个域名' (without '根域名' unlike M038/M039), favoring cert=\"google.com\"; cert.domain=\"google.com\" is the main alternative."
+  },
+  {
+    "题号": "M042-S003",
+    "查询语句": "cert.subject.cn*=\"*example.com*\" || cert.domain=\"example.com\"",
+    "confidence": "medium",
+    "notes": "Wildcard CN match (*example.com*) covers bare+subdomains containing example.com feature, OR cert.domain=\"example.com\" covers bare+subdomain cert domain without redundancy; alternative suffix form is cert.subject.cn*=\"*example.com\"."
+  },
+  {
+    "题号": "M043-S004",
+    "查询语句": "tls.version=\"TLS 1.0\" && cert.is_expired=false",
+    "confidence": "high",
+    "notes": "Official TLS version format ('TLS 1.0') combined with cert.is_expired=false."
+  },
+  {
+    "题号": "M044-S007",
+    "查询语句": "jarm=\"21d21d00021d21d00021d21d21d21dce319294781f0e12867fd06896a000ea\" && status_code=\"307\" && header=\"Content-Length: 0\"",
+    "confidence": "high",
+    "notes": "Exact 62-char JARM fingerprint, status_code 307, and HTTP response header Content-Length: 0."
+  },
+  {
+    "题号": "M045-S001",
+    "查询语句": "os=\"linux\"",
+    "confidence": "high",
+    "notes": "Detected operating system linux maps directly to os."
+  },
+  {
+    "题号": "M046-S013",
+    "查询语句": "country=\"CN\" && region!=\"HK\" && region!=\"MO\" && region!=\"TW\" && is_domain=false && type=\"subdomain\"",
+    "confidence": "high",
+    "notes": "Mainland China (CN excluding HK/MO/TW), unbound domain (is_domain=false), website-class assets (type=\"subdomain\")."
+  },
+  {
+    "题号": "M047-S011",
+    "查询语句": "cert.is_equal=false",
+    "confidence": "high",
+    "notes": "Official FOFA field cert.is_equal=false means issuer and subject do not match."
+  },
+  {
+    "题号": "M048-S001",
+    "查询语句": "country=\"CA\" && cert.is_match=false",
+    "confidence": "high",
+    "notes": "Canada (CA) with official FOFA field cert.is_match=false (certificate and domain mismatch)."
+  },
+  {
+    "题号": "M049-S010",
+    "查询语句": "country=\"TR\" && tls.ja3s=\"f4febc55ea12b31ae17cfb7e614afda8\"",
+    "confidence": "high",
+    "notes": "Turkey (TR) with exact 32-char TLS JA3S fingerprint."
+  },
+  {
+    "题号": "M050-S004",
+    "查询语句": "org=\"Inc\"",
+    "confidence": "high",
+    "notes": "Network organization name containing Inc maps directly to org."
+  }
+]

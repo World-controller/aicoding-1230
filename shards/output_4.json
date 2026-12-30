@@ -1,0 +1,152 @@
+[
+  {
+    "题号": "M076-S004",
+    "查询语句": "title==\"\" && status_code=\"200\" && fid!=\"\" && icon_hash!=\"\" && host=\"admin\" && (domain*=\"*.cn\" || domain*=\"????.com\")",
+    "confidence": "high",
+    "notes": "Uses ==\"\" for empty title, !=\"\" for non-empty fid/icon_hash, host for access domain, and *= wildcards (* and ?) for root domain."
+  },
+  {
+    "题号": "M077-S009",
+    "查询语句": "body=\"class=\\\"container\\\"\"",
+    "confidence": "high",
+    "notes": "Escapes literal double quotes inside body string with backslash."
+  },
+  {
+    "题号": "M078-S009",
+    "查询语句": "body=\"\\\"exception\\\": \\\"Symfony\\\\Component\\\\ErrorHandler\\\\Error\\\\FatalError\\\"\"",
+    "confidence": "high",
+    "notes": "Escapes both double quotes (\\\") and literal backslashes (\\\\) inside FOFA body string."
+  },
+  {
+    "题号": "M079-S006",
+    "查询语句": "ip=\"40.88.0.0/16\"",
+    "confidence": "high",
+    "notes": "Class B (/16) CIDR block containing 40.88.14.254."
+  },
+  {
+    "题号": "M080-S006",
+    "查询语句": "(ip=\"47.96.0.1\" || ip=\"47.96.0.2\" || ip=\"47.96.0.3\" || ip=\"47.96.0.4\" || ip=\"47.96.0.5\") && (port=\"80\" || port=\"443\")",
+    "confidence": "high",
+    "notes": "FOFA lacks IP range operator; explicitly enumerates 47.96.0.1..5 with || intersected with ports 80/443."
+  },
+  {
+    "题号": "M081-S011",
+    "查询语句": "app=\"Grafana\" && ((header_hash!=\"\" && body_hash!=\"\") || (header_hash!=\"\" && icon_hash!=\"\") || (header_hash!=\"\" && fid!=\"\") || (body_hash!=\"\" && icon_hash!=\"\") || (body_hash!=\"\" && fid!=\"\") || (icon_hash!=\"\" && fid!=\"\"))",
+    "confidence": "high",
+    "notes": "Grafana assets with at least 2 of 4 non-empty hash/fingerprint fields expressed as DNF of all C(4,2)=6 pairs."
+  },
+  {
+    "题号": "M082-S001",
+    "查询语句": "(domain=\"kuaihuoyun.com\" || domain=\"wlhyos.cn\" || domain=\"wlhyos.com\" || domain=\"56ctms.com\" || domain=\"xiaokuaikeji.com\" || domain=\"zhihuiwuliu.org.cn\" || cert.domain=\"kuaihuoyun.com\" || cert.domain=\"wlhyos.cn\" || cert.domain=\"wlhyos.com\" || cert.domain=\"56ctms.com\" || cert.domain=\"xiaokuaikeji.com\" || cert.domain=\"zhihuiwuliu.org.cn\") && cert.is_match=true && cert.is_valid=true && cert.not_after.after=\"2024-01-01 00:00:00\" && cert.not_after.before=\"2026-08-30 18:17:49\"",
+    "confidence": "high",
+    "notes": "ORs all 6 root domains across domain and cert.domain, intersected with cert.is_match/is_valid booleans and cert.not_after.after/before bounds."
+  },
+  {
+    "题号": "M083-S008",
+    "查询语句": "header=\"Server: nginx\" && title=\"Welcome\"",
+    "confidence": "high",
+    "notes": "Translates Shodan raw header string \"Server: nginx\" and http.title:\"Welcome\" to FOFA header and title with &&."
+  },
+  {
+    "题号": "M084-S004",
+    "查询语句": "title=\"Grafana\" && body=\"JavaScript\"",
+    "confidence": "high",
+    "notes": "Direct Google Dork intitle/intext translation to FOFA title and body."
+  },
+  {
+    "题号": "M085-S001",
+    "查询语句": "body=\"login\" && (host=\"bet\" || host=\"casino\" || host=\"kasino\")",
+    "confidence": "medium",
+    "notes": "Maps urlscan.io HTML->body and full domain (page.domain)->host; domain=... is narrower (root domain only)."
+  },
+  {
+    "题号": "M086-S006",
+    "查询语句": "host=\"google\" && domain!=\"google.com\" && title==\"\"",
+    "confidence": "high",
+    "notes": "Maps Hunter domain->FOFA host, domain.suffix->FOFA domain, web.title=\"\"->FOFA title==\"\"."
+  },
+  {
+    "题号": "M087-S009",
+    "查询语句": "server=\"Tengine\" || header=\"x-cache: MISS\"",
+    "confidence": "medium",
+    "notes": "Maps Censys HTTP server header to FOFA server=\"Tengine\" (or header=\"server: Tengine\") and x-cache header to header=\"x-cache: MISS\"."
+  },
+  {
+    "题号": "M088-S004",
+    "查询语句": "asn!=\"4134\" && region=\"HK\" && server==\"Apache\"",
+    "confidence": "high",
+    "notes": "Fixes smart/curly quotes and double-prime to ASCII quotes; asn!=, region=\"HK\", and server==\"Apache\" are all valid FOFA syntax."
+  },
+  {
+    "题号": "M089-S010",
+    "查询语句": "(app=\"HFS\" && port=\"80\") || (app=\"HFS\" && port=\"8080\" && status_code=\"200\")",
+    "confidence": "high",
+    "notes": "Fixes mixed half/full-width pipe |｜ to ||, smart quote to ASCII quote, and adds explicit grouping parentheses."
+  },
+  {
+    "题号": "M090-S008",
+    "查询语句": "header=\"Content-Length: 1171\" && header=\"Accept-Ranges:\" && header=\"Cache-Control:\" && header=\"Content-Type:\" && header=\"Date:\" && header=\"Etag: \\\"6aa522a3-493\\\"\" && header=\"Last-Modified:\" && header=\"Server:\" && header=\"Vary:\"",
+    "confidence": "high",
+    "notes": "Retains Content-Length and escaped Etag values, deduplicates Cache-Control, checks remaining 7 header names, omits status_code."
+  },
+  {
+    "题号": "M091-S009",
+    "查询语句": "该需求不能直接转换为FOFA搜索语句",
+    "confidence": "high",
+    "notes": "Port 1000000 exceeds valid TCP/UDP port range (1-65535)."
+  },
+  {
+    "题号": "M092-S007",
+    "查询语句": "该需求不能直接转换为FOFA搜索语句",
+    "confidence": "high",
+    "notes": "1.2.3.4.5 has 5 octets and is not a valid IPv4/IPv6 address or CIDR."
+  },
+  {
+    "题号": "M093-S004",
+    "查询语句": "该需求不能直接转换为FOFA搜索语句",
+    "confidence": "high",
+    "notes": "Logical contradiction (country=\"US\" && country!=\"US\") on a single asset record is unsatisfiable."
+  },
+  {
+    "题号": "M094-S004",
+    "查询语句": "该需求不能直接转换为FOFA搜索语句",
+    "confidence": "high",
+    "notes": "Subjective superlative ('most secure website') cannot be expressed as objective FOFA filters."
+  },
+  {
+    "题号": "M095-S010",
+    "查询语句": "该需求不能直接转换为FOFA搜索语句",
+    "confidence": "high",
+    "notes": "Live container memory utilization (>80%) without exposed telemetry is unobservable by passive FOFA scanning."
+  },
+  {
+    "题号": "M096-S001",
+    "查询语句": "body=\"Jenkins-Agent-Protocols\" || body=\"Jenkins-Version\" || body=\"Jenkins-Session\" || body=\"Remoting-Minimum-Version\" || banner=\"Jenkins-Agent-Protocols\" || banner=\"Jenkins-Version\" || banner=\"Jenkins-Session\" || banner=\"Remoting-Minimum-Version\"",
+    "confidence": "high",
+    "notes": "Verified 4 Jenkins/Remoting diagnostic header names from official Jenkins TCP Agent Listener Port docs across body and banner with ||."
+  },
+  {
+    "题号": "M097-S001",
+    "查询语句": "icon_hash=\"-1493334710\" && host!=\"octodex.github.com\"",
+    "confidence": "high",
+    "notes": "Verified FOFA mmh3 hash -1493334710 of https://octodex.github.com/favicon.ico, excluding octodex.github.com itself for 'other assets'."
+  },
+  {
+    "题号": "M098-S001",
+    "查询语句": "host=\"gov.cn.\" && domain!=\"gov.cn\"",
+    "confidence": "medium",
+    "notes": "Captures subdomain spoofing where gov.cn. appears as a subdomain prefix under a non-gov.cn root domain (like msp.gov.cn.poliec.com)."
+  },
+  {
+    "题号": "M099-S001",
+    "查询语句": "server=\"Apache/2.4.49\"",
+    "confidence": "medium",
+    "notes": "CVE-2021-41773 affects Apache HTTP Server 2.4.49; server=\"Apache/2.4.49\" is tier-independent and standard (business-tier alternative: product=\"APACHE-HTTP_Server\" && product.version=\"2.4.49\")."
+  },
+  {
+    "题号": "M100-S001",
+    "查询语句": "cert.issuer.cn=\"ZeroSSL ECC DV SSL CA 2\" && cert.sn=\"132577581667764526475870473477991557894\"",
+    "confidence": "high",
+    "notes": "Uses cert.issuer.cn and decimal-converted cert.sn (132577581667764526475870473477991557894) per FOFA official cert.sn format."
+  }
+]

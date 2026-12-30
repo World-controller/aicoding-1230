@@ -1,0 +1,102 @@
+[
+  {
+    "题号": "M076-S004",
+    "自然语言输入": "找网站标题为空、响应码 200 的资产，fid 和图标哈希都不为空；访问域名包含 admin，且根域满足以下任一种形态：以 .cn 结尾，或 .com 前恰好是四个字符。"
+  },
+  {
+    "题号": "M077-S009",
+    "自然语言输入": "我想找网页源码中包含这段原样文本的资产：class=\"container\"。"
+  },
+  {
+    "题号": "M078-S009",
+    "自然语言输入": "在网页正文中搜索这段 JSON 异常信息片段，保留双引号和反斜杠：\n\"exception\": \"Symfony\\Component\\ErrorHandler\\Error\\FatalError\""
+  },
+  {
+    "题号": "M079-S006",
+    "自然语言输入": "我想要搜索这个 IP 的整个 B 段：40.88.14.254。"
+  },
+  {
+    "题号": "M080-S006",
+    "自然语言输入": "查 47.96.0.1 到 47.96.0.5 这个闭区间里的 IP，要求开放 80 或 443 端口。"
+  },
+  {
+    "题号": "M081-S011",
+    "自然语言输入": "找 Grafana 资产：响应头哈希、正文哈希、网站图标哈希、fid 指纹这四项中，至少两项有值。"
+  },
+  {
+    "题号": "M082-S001",
+    "自然语言输入": "搜索以下主域资产，都是或的关系，不管这条资产是绑定的任意主域还是他的证书里面有任意主域都算。但是证书要满足被fofa标记为匹配并且有效，最后证书过期时间晚于 2024-01-01 00:00:00 且早于2026-08-30 18:17:49\n主域有：kuaihuoyun.com/wlhyos.cn/wlhyos.com/56ctms.com/xiaokuaikeji.com/zhihuiwuliu.org.cn"
+  },
+  {
+    "题号": "M083-S008",
+    "自然语言输入": "请把下面的 Shodan 查询转换成 FOFA：\"Server: nginx\" http.title:\"Welcome\""
+  },
+  {
+    "题号": "M084-S004",
+    "自然语言输入": "把这条 Google Dork 转换为 FOFA：intitle:\"Grafana\" intext:\"JavaScript\""
+  },
+  {
+    "题号": "M085-S001",
+    "自然语言输入": "把这个 urlscan.io 搜索意图转换成 FOFA：HTML 包含 login，并且域名包含 bet、casino 或 kasino。"
+  },
+  {
+    "题号": "M086-S006",
+    "自然语言输入": "把这条 Hunter 查询转成 FOFA：domain=\"google\"&&domain.suffix!=\"google.com\"&&web.title=\"\""
+  },
+  {
+    "题号": "M087-S009",
+    "自然语言输入": "将这条 Censys 搜索转换为 FOFA：host.services.endpoints.http.headers: (key: \"server\" and value: \"Tengine\") or host.services.endpoints.http.headers: (key: \"x-cache\" and value: \"MISS\")"
+  },
+  {
+    "题号": "M088-S004",
+    "自然语言输入": "修正这条 FOFA 查询，意图是搜索香港地区、Server 精确为 Apache，并排除 ASN 4134：asn!=”4134″ && region=”HK” && server==”Apache”"
+  },
+  {
+    "题号": "M089-S010",
+    "自然语言输入": "修正这条 FOFA 查询。意图：HFS 的 80 端口都要；8080 端口仅状态码为 200 时要。原查询：app=\"HFS\" && port=\"80\" |｜ app=\"HFS” && port=\"8080\" && status_code=\"200\""
+  },
+  {
+    "题号": "M090-S008",
+    "自然语言输入": "HTTP/2.0 200 OK\nContent-Length: 1171\nAccept-Ranges: bytes\nCache-Control: max-age=900\nCache-Control: public, max-age=900, stale-while-revalidate=60\nContent-Type: text/html; charset=utf-8\nDate: Mon, 14 Sep 2026 07:38:38 GMT\nEtag: \"6aa522a3-493\"\nLast-Modified: Sat, 12 Sep 2026 10:00:03 GMT\nServer: nginx\nVary: Accept-Encoding\n\n依据上面的响应片段生成搜索语句。Etag、Content-Length 保留材料中的值，其余响应头只要求字段名存在。本题不限定状态码。"
+  },
+  {
+    "题号": "M091-S009",
+    "自然语言输入": "搜索开放 1000000 端口的资产。"
+  },
+  {
+    "题号": "M092-S007",
+    "自然语言输入": "搜索地址或网段为 1.2.3.4.5 的资产。"
+  },
+  {
+    "题号": "M093-S004",
+    "自然语言输入": "查同一条资产记录，国家代码必须等于 US，同时国家代码又必须不等于 US。"
+  },
+  {
+    "题号": "M094-S004",
+    "自然语言输入": "帮我查最安全的网站。"
+  },
+  {
+    "题号": "M095-S010",
+    "自然语言输入": "找出当前正在运行的容器内存使用率超过 80% 的服务器，没有容器监控数据或运行时访问权限。"
+  },
+  {
+    "题号": "M096-S001",
+    "自然语言输入": "阅读这份官方文档的 TCP Agent Listener Port 一节，提取示例诊断响应中以产品名称或 Remoting 开头的全部字段名。把它们组合成FOFA查询：网页正文或服务响应原文出现任意一个字段名都要，不限定端口，不保留示例中的版本和会话值。https://www.jenkins.io/doc/book/security/services/"
+  },
+  {
+    "题号": "M097-S001",
+    "自然语言输入": "帮我找和https://octodex.github.com/ 网站图标相同的其他资产。"
+  },
+  {
+    "题号": "M098-S001",
+    "自然语言输入": "找和msp.gov.cn.poliec.com  一样仿冒特征的网站，总结搜索语句"
+  },
+  {
+    "题号": "M099-S001",
+    "自然语言输入": "CVE-2021-41773对应的产品在FOFA上怎么搜？"
+  },
+  {
+    "题号": "M100-S001",
+    "自然语言输入": "查找使用以下 TLS 证书的资产：证书颁发者通用名称为 ZeroSSL ECC DV SSL CA 2，证书详情中的 Serial Number 显示为 63:BD:83:71:62:14:83:6E:F8:00:75:35:61:61:EB:06。 转换成fofa能查的特征。"
+  }
+]

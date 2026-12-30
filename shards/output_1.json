@@ -1,0 +1,152 @@
+[
+  {
+    "题号": "M001-S009",
+    "查询语句": "ip=\"20.247.40.92\"",
+    "confidence": "high",
+    "notes": "Single IPv4 query via ip field."
+  },
+  {
+    "题号": "M002-S004",
+    "查询语句": "ip=\"124.255.254.0/24\"",
+    "confidence": "high",
+    "notes": "IPv4 CIDR /24 query via ip field."
+  },
+  {
+    "题号": "M003-S002",
+    "查询语句": "domain=\"zendesk.com\"",
+    "confidence": "high",
+    "notes": "Root domain query via domain field."
+  },
+  {
+    "题号": "M004-S003",
+    "查询语句": "host=\"www.amazon.com\"",
+    "confidence": "high",
+    "notes": "Hostname/site name query via host field (= matches both http and https://www.amazon.com)."
+  },
+  {
+    "题号": "M005-S004",
+    "查询语句": "host=\"vpn\" && type=\"subdomain\"",
+    "confidence": "medium",
+    "notes": "host=\"vpn\" covers both subdomains (vpn.xxx.com) and root domains containing vpn, with type=\"subdomain\" for websites; alternatives: host=\"vpn\" or domain=\"vpn\"."
+  },
+  {
+    "题号": "M006-S002",
+    "查询语句": "country=\"GB\"",
+    "confidence": "high",
+    "notes": "ISO 3166-1 alpha-2 code for United Kingdom is GB."
+  },
+  {
+    "题号": "M007-S007",
+    "查询语句": "country=\"KR\" && region=\"Gangwon-do\"",
+    "confidence": "high",
+    "notes": "Verified exact MaxMind GeoLite2 subdivision_1_name for KR-42 is Gangwon-do."
+  },
+  {
+    "题号": "M008-S009",
+    "查询语句": "country=\"DE\" && region=\"Bavaria\" && city=\"Munich\"",
+    "confidence": "high",
+    "notes": "FOFA uses English GeoLite2 names: DE, Bavaria, Munich (not München)."
+  },
+  {
+    "题号": "M009-S008",
+    "查询语句": "asn=\"4134\"",
+    "confidence": "high",
+    "notes": "ASN query via asn field."
+  },
+  {
+    "题号": "M010-S009",
+    "查询语句": "country=\"NL\" && cloud_name=\"Amazon\"",
+    "confidence": "medium",
+    "notes": "Official en.fofa.info example uses cloud_name=\"Amazon AWS\"; alternative cloud_name=\"Amazon\" is slightly broader."
+  },
+  {
+    "题号": "M011-S005",
+    "查询语句": "country=\"CN\" && region=\"Hebei\" && (cloud_name=\"Huawei\" || cloud_name=\"HuaWeiCloud\")",
+    "confidence": "medium",
+    "notes": "Matches both Huawei/Huawei Cloud and FOFA's observed HuaWeiCloud tag in Hebei; could simplify to cloud_name=\"HuaweiCloud\" or add country=\"CN\"."
+  },
+  {
+    "题号": "M012-S009",
+    "查询语句": "port=\"3000\"",
+    "confidence": "high",
+    "notes": "Open port query via port field."
+  },
+  {
+    "题号": "M013-S003",
+    "查询语句": "(title=\"Jenkins\" || body=\"jenkins\") && country!=\"CN\" && after=\"2026-08-01\"",
+    "confidence": "high",
+    "notes": "Parenthesized OR for title/body, country!=\"CN\" (ne=True), and after for update time."
+  },
+  {
+    "题号": "M014-S002",
+    "查询语句": "country=\"CN\" && protocol=\"dns\"",
+    "confidence": "high",
+    "notes": "China DNS services via country and protocol."
+  },
+  {
+    "题号": "M015-S001",
+    "查询语句": "protocol=\"socks5\"",
+    "confidence": "medium",
+    "notes": "FOFA recognizes socks5 via protocol=\"socks5\" and Q14-Q21 is the protocol block; flagged medium only because the prompt is phrased as a yes/no capability question."
+  },
+  {
+    "题号": "M016-S006",
+    "查询语句": "protocol=\"ssh\" && port=\"22022\"",
+    "confidence": "high",
+    "notes": "SSH protocol on port 22022."
+  },
+  {
+    "题号": "M017-S001",
+    "查询语句": "base_protocol=\"tcp\"",
+    "confidence": "high",
+    "notes": "Transport-layer TCP protocol via base_protocol."
+  },
+  {
+    "题号": "M018-S006",
+    "查询语句": "protocol=\"snmp\"",
+    "confidence": "high",
+    "notes": "SNMP protocol without port restriction."
+  },
+  {
+    "题号": "M019-S010",
+    "查询语句": "protocol=\"memcached\" && country=\"US\"",
+    "confidence": "high",
+    "notes": "Memcached protocol assets in the US."
+  },
+  {
+    "题号": "M020-S005",
+    "查询语句": "protocol=\"ftp\" && base_protocol=\"tcp\"",
+    "confidence": "high",
+    "notes": "True FTP protocol running over TCP transport."
+  },
+  {
+    "题号": "M021-S010",
+    "查询语句": "protocol=\"ssh\" && banner=\"OpenSSH_10.4\"",
+    "confidence": "high",
+    "notes": "True SSH protocol with OpenSSH_10.4 in protocol banner."
+  },
+  {
+    "题号": "M022-S007",
+    "查询语句": "country=\"JP\" && app=\"HIKVISION-视频监控\"",
+    "confidence": "high",
+    "notes": "Japan Hikvision camera assets using FOFA's standard HIKVISION-视频监控 rule."
+  },
+  {
+    "题号": "M023-S002",
+    "查询语句": "domain=\"163.com\" && host*=\"?.?.163.com\"",
+    "confidence": "high",
+    "notes": "Root domain 163.com plus wildcard *= with ? for two single-character subdomain levels."
+  },
+  {
+    "题号": "M024-S005",
+    "查询语句": "product.version=\"10.0.0\"",
+    "confidence": "high",
+    "notes": "Product version 10.0.0 without restricting product name."
+  },
+  {
+    "题号": "M025-S010",
+    "查询语句": "category=\"中间件\"",
+    "confidence": "high",
+    "notes": "FOFA Chinese product category for middleware (连接应用与底层基础服务的中间层软件)."
+  }
+]
