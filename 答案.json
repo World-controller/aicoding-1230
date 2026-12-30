@@ -168,7 +168,7 @@
     },
     {
       "题号": "M042-S003",
-      "查询语句": "cert.subject.cn*=\"*example.com*\" || cert.domain=\"example.com\""
+      "查询语句": "cert.subject.cn*=\"*example.com\" || cert.domain=\"example.com\""
     },
     {
       "题号": "M043-S004",
@@ -208,7 +208,7 @@
     },
     {
       "题号": "M052-S002",
-      "查询语句": "host=\".io\" && app=\"WordPress\""
+      "查询语句": "domain*=\"*.io\" && app=\"WordPress\""
     },
     {
       "题号": "M053-S009",
@@ -288,7 +288,7 @@
     },
     {
       "题号": "M072-S008",
-      "查询语句": "host=\".edu.ar\" && (port=\"80\" || port=\"443\") && server!=\"nginx\" && product!=\"NGINX\" && category!=\"WAF\""
+      "查询语句": "domain*=\"*.edu.ar\" && (port=\"80\" || port=\"443\") && server!=\"nginx\" && category!=\"WAF\""
     },
     {
       "题号": "M073-S003",
@@ -396,7 +396,7 @@
     },
     {
       "题号": "M099-S001",
-      "查询语句": "server=\"Apache/2.4.49\""
+      "查询语句": "app=\"APACHE-HTTP_Server\""
     },
     {
       "题号": "M100-S001",

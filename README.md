@@ -11,6 +11,8 @@
 ├── 答案.json                 # 合并生成的最终提交答卷
 ├── delivery/
 │   └── check.py              # 官方交付结构与完整性校验脚本
+├── docs/
+│   └── ROUND2_EVIDENCE.md    # 二轮联合审计（含 GPT-6.3-Astra）与官方语法/外部实证记录
 ├── scripts/
 │   └── build_and_audit.py    # 分片合并、FOFA 静态语法审计与完整性联动校验脚本
 └── shards/                   # 多 Agent 并行求解分片输出目录（output_1.json ~ output_4.json）

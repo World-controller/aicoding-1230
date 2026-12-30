@@ -7,9 +7,9 @@
   },
   {
     "题号": "M052-S002",
-    "查询语句": "host=\".io\" && app=\"WordPress\"",
-    "confidence": "medium",
-    "notes": "Standard FOFA suffix syntax host=\".io\" (per official host=\".fofa.info\" example) + app=\"WordPress\"; alternative is domain*=\"*.io\" or product=\"WordPress\"."
+    "查询语句": "domain*=\"*.io\" && app=\"WordPress\"",
+    "confidence": "high",
+    "notes": "Round 2 fix: suffix-anchored domain*=\"*.io\" prevents substring leaks (e.g. .io.cn) while matching all HTTP/HTTPS/custom-port .io hosts (aligned with M076 domain*=\"*.cn\"), paired with official app=\"WordPress\"."
   },
   {
     "题号": "M053-S009",
@@ -127,9 +127,9 @@
   },
   {
     "题号": "M072-S008",
-    "查询语句": "host=\".edu.ar\" && (port=\"80\" || port=\"443\") && server!=\"nginx\" && product!=\"NGINX\" && category!=\"WAF\"",
+    "查询语句": "domain*=\"*.edu.ar\" && (port=\"80\" || port=\"443\") && server!=\"nginx\" && category!=\"WAF\"",
     "confidence": "medium",
-    "notes": "host=\".edu.ar\" + port 80/443 + server!=\"nginx\" && server!=\"WAF\" (alternative: product!=\"NGINX\" && category!=\"WAF\" if WAF refers to category rather than HTTP Server header)."
+    "notes": "Round 2 fix: suffix-anchored domain*=\"*.edu.ar\" + port 80/443 + orthogonal non-redundant exclusions server!=\"nginx\" and official FOFA category!=\"WAF\" (official library category id 10529)."
   },
   {
     "题号": "M073-S003",

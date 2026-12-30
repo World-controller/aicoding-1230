@@ -97,9 +97,9 @@
   },
   {
     "题号": "M042-S003",
-    "查询语句": "cert.subject.cn*=\"*example.com*\" || cert.domain=\"example.com\"",
-    "confidence": "medium",
-    "notes": "Wildcard CN match (*example.com*) covers bare+subdomains containing example.com feature, OR cert.domain=\"example.com\" covers bare+subdomain cert domain without redundancy; alternative suffix form is cert.subject.cn*=\"*example.com\"."
+    "查询语句": "cert.subject.cn*=\"*example.com\" || cert.domain=\"example.com\"",
+    "confidence": "high",
+    "notes": "Round 2 fix: suffix-anchored wildcard *example.com covers bare example.com and subdomains without leaking example.com.evil.org, OR cert.domain=\"example.com\" covers bare+subdomain cert domains."
   },
   {
     "题号": "M043-S004",

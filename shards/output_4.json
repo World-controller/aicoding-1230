@@ -139,9 +139,9 @@
   },
   {
     "题号": "M099-S001",
-    "查询语句": "server=\"Apache/2.4.49\"",
+    "查询语句": "app=\"APACHE-HTTP_Server\"",
     "confidence": "medium",
-    "notes": "CVE-2021-41773 affects Apache HTTP Server 2.4.49; server=\"Apache/2.4.49\" is tier-independent and standard (business-tier alternative: product=\"APACHE-HTTP_Server\" && product.version=\"2.4.49\")."
+    "notes": "Round 2 fix: prompt explicitly asks for the product corresponding to CVE-2021-41773 (Apache HTTP Server); uses official FOFA/Goby rule name APACHE-HTTP_Server (version-scoped alternative if restricted to 2.4.49: server=\"Apache/2.4.49\" or product=\"APACHE-HTTP_Server\" && product.version=\"2.4.49\")."
   },
   {
     "题号": "M100-S001",
